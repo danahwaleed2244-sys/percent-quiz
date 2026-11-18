@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار قصير – النسبة المئوية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f4fb; --card:#ffffff; --ink:#1f2a44; --muted:#5b6782;
+    --brand:#7a3e9d; --brand2:#c06bb5; --ok:#1e9e62; --okbg:#e6f6ee;
+    --bad:#d6453d; --badbg:#fdeceb; --line:#e3ddee; --gold:#f2b632; --warn:#c97a10; --warnbg:#fff4e0;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Tajawal",system-ui,sans-serif;line-height:1.7}
+  .wrap{max-width:760px;margin:0 auto;padding:20px 16px 40px}
+  header{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border-radius:20px;padding:26px 22px;text-align:center;box-shadow:0 8px 24px rgba(122,62,157,.25)}
+  header .tag{display:inline-block;background:rgba(255,255,255,.2);padding:3px 14px;border-radius:99px;font-size:.9rem;margin-bottom:8px}
+  header h1{margin:4px 0 6px;font-size:1.75rem;font-weight:800}
+  header p{margin:0;opacity:.95;font-size:1rem}
+  .lessons{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+  .lessons span{background:rgba(255,255,255,.18);border-radius:99px;padding:2px 12px;font-size:.88rem}
+  .meta{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+  .meta label{flex:1 1 220px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;display:flex;align-items:center;gap:8px;font-weight:700}
+  .meta input{flex:1;border:none;border-bottom:2px dashed var(--line);font:inherit;font-weight:500;padding:4px;outline:none;background:transparent;color:var(--ink)}
+  .meta input:focus{border-bottom-color:var(--brand2)}
+  .progress{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:16px}
+  .progress .row{display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px;font-size:.95rem}
+  .bar{height:10px;background:#efe9f6;border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand2),var(--ok));transition:width .4s}
+  .q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 2px 8px rgba(31,42,68,.04)}
+  .qhead{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}
+  .num{flex:none;width:36px;height:36px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800}
+  .kind{display:inline-block;font-size:.78rem;font-weight:700;color:var(--brand);background:#f3eaf8;border-radius:99px;padding:1px 10px;margin-bottom:4px;margin-left:6px}
+  .ls{display:inline-block;font-size:.78rem;font-weight:700;color:var(--muted);background:#f1f3f7;border-radius:99px;padding:1px 10px}
+  .qtext{font-size:1.1rem;font-weight:500}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media (max-width:520px){.opts{grid-template-columns:1fr}.opts.tf{grid-template-columns:1fr 1fr}}
+  button.opt{font:inherit;font-size:1.05rem;text-align:right;background:#faf8fd;border:2px solid var(--line);border-radius:14px;padding:10px 14px;cursor:pointer;color:var(--ink);display:flex;align-items:center;gap:10px;transition:.15s}
+  button.opt:hover:not(:disabled){border-color:var(--brand2);background:#f7eef9}
+  button.opt .l{flex:none;width:26px;height:26px;border-radius:8px;background:#ece6f3;display:grid;place-items:center;font-weight:800;font-size:.9rem}
+  .tf button.opt{justify-content:center;font-weight:700}
+  button.opt:disabled{cursor:default}
+  button.opt.correct{border-color:var(--ok);background:var(--okbg)}
+  button.opt.correct .l{background:var(--ok);color:#fff}
+  button.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+  button.opt.wrong .l{background:var(--bad);color:#fff}
+  .fb{display:none;margin-top:12px;border-radius:12px;padding:10px 14px;font-weight:500}
+  .fb.show{display:block}
+  .fb.ok{background:var(--okbg);color:#11683f}
+  .fb.no{background:var(--badbg);color:#9c2a24}
+  .m{display:inline-flex;direction:rtl;align-items:center;gap:.08em;unicode-bidi:isolate;font-weight:700;white-space:nowrap;vertical-align:middle}
+  .m span{display:inline-block}
+  .m .op{margin:0 .3em}
+  .result{display:none;background:var(--card);border:2px solid var(--gold);border-radius:20px;padding:22px;margin-top:8px}
+  .result.show{display:block}
+  .result .top{text-align:center}
+  .result .big{font-size:2.4rem;font-weight:800;color:var(--brand)}
+  .result .pct{display:inline-block;background:#f3eaf8;color:var(--brand);border-radius:99px;padding:2px 14px;font-weight:800;font-size:1.05rem}
+  .result .stars{font-size:1.8rem;letter-spacing:4px}
+  .result .lbl{color:var(--muted);font-weight:700}
+  .result .rt{font-size:1.4rem;font-weight:800;color:var(--ok);margin:10px 0 4px}
+  .result.fail{border-color:var(--brand2)}
+  .result.fail .rt{color:var(--brand)}
+  .result p{margin:6px 0;font-weight:500}
+  .an{margin-top:18px;border-top:2px dashed var(--line);padding-top:14px}
+  .an h2{font-size:1.2rem;margin:0 0 10px;text-align:center}
+  .lrow{border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:10px}
+  .lrow .h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700}
+  .badge{border-radius:99px;padding:1px 12px;font-size:.85rem;font-weight:800}
+  .b-ok{background:var(--okbg);color:#11683f}
+  .b-mid{background:var(--warnbg);color:var(--warn)}
+  .b-no{background:var(--badbg);color:#9c2a24}
+  .lbar{height:9px;background:#efe9f6;border-radius:99px;overflow:hidden;margin:8px 0 4px}
+  .lbar i{display:block;height:100%}
+  .lrow .tip{font-size:.95rem;color:var(--muted);font-weight:500}
+  .sum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+  @media (max-width:520px){.sum{grid-template-columns:1fr}}
+  .sum div{border-radius:14px;padding:10px 14px;font-weight:500}
+  .sum .s{background:var(--okbg)} .sum .w{background:var(--warnbg)}
+  .sum b{display:block;margin-bottom:2px}
+  .actions{text-align:center;margin-top:14px}
+  .btn{font:inherit;font-weight:700;border:none;border-radius:12px;padding:10px 22px;cursor:pointer;background:var(--brand);color:#fff}
+  .btn:hover{background:#5f2f7c}
+  footer{margin-top:28px;text-align:center;padding:18px;border-top:2px dashed var(--line);color:var(--muted)}
+  footer .t{font-size:1.15rem;font-weight:800;color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="tag">تحدّي النسبة المئوية 💯</div>
+    <h1>اختبار قصير: النسبة المئوية</h1>
+    <p>رياضيات – الفصل الرابع</p>
+    <div class="lessons"><span>٤-١ إيجاد النسب المئوية ذهنيًّا</span><span>٤-٢ النسبة المئوية والتقدير</span><span>٤-٤ المعادلة المئوية</span></div>
+  </header>
+
+  <div class="meta">
+    <label>اسم الطالبة: <input type="text" placeholder="اكتبي اسمك هنا" aria-label="اسم الطالبة"></label>
+    <label>الفصل: <input type="text" placeholder="..." aria-label="الفصل"></label>
+  </div>
+
+  <div class="progress">
+    <div class="row"><span>تقدّمك</span><span id="ptxt">٠ من ٨</span></div>
+    <div class="bar"><i id="pbar"></i></div>
+  </div>
+
+  <div id="qs"></div>
+
+  <div class="result" id="result">
+    <div class="top">
+      <div class="stars" id="stars"></div>
+      <div class="lbl">نتيجتكِ في الاختبار</div>
+      <div class="big" id="score"></div>
+      <div class="pct" id="pct"></div>
+      <div id="msg" style="font-size:1.05rem;margin-top:4px"></div>
+    </div>
+    <div class="an">
+      <h2>📊 تحليل النتائج حسب الدروس</h2>
+      <div id="lessonsBox"></div>
+      <div class="sum" id="sum"></div>
+    </div>
+    <div class="actions"><button class="btn" id="again">أعيدي المحاولة ↺</button></div>
+  </div>
+
+  <footer>
+    <div>إعداد المعلمة</div>
+    <div class="t">لطفية الطلحي</div>
+  </footer>
+</div>
+
+<script>
+const AR = s => String(s).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+function M(str){
+  const pieces = str.match(/−|[٠-٩٫]+|[ء-ي]+|[<>≤≥=+×÷|]|\S/g) || [];
+  return '<span class="m">' + pieces.map((t,k)=>{
+    const prev = pieces[k-1];
+    const isOp = /^[<>≤≥=+×÷]$/.test(t) || (t==="−" && prev && !/^[<>≤≥=+×÷|]$/.test(prev));
+    return '<span class="'+(isOp?'op':'')+'">'+t+'</span>';
+  }).join("") + '</span>';
+}
+
+const LESSONS = {
+  L1:{name:"٤-١ إيجاد النسب المئوية ذهنيًّا", tip:"راجعي الكسور المكافئة للنسب الشائعة: ٥٠٪ = نصف، ٢٥٪ = ربع، ١٠٪ = القسمة على ١٠."},
+  L2:{name:"٤-٢ النسبة المئوية والتقدير", tip:"قرّبي النسبة إلى نسبة سهلة (٢٠٪، ٥٠٪، ثلث…) وقرّبي العدد إلى عدد متوافق ثم احسبي ذهنيًّا."},
+  L4:{name:"٤-٤ المعادلة المئوية", tip:"تذكّري القاعدة: الجزء = النسبة المئوية × الكل، وحوّلي النسبة إلى كسر عشري قبل الحل."}
+};
+
+const Q = [
+  {L:"L1", type:"mc", text:"قيمة "+M("٢٥٪")+" من "+M("٨٠")+" تساوي:",
+   opts:[M("٢٠"),M("٢٥"),M("٣٢"),M("٤٠")], ans:0,
+   why:M("٢٥٪")+" = ربع، وربع "+M("٨٠")+" هو "+M("٢٠")+"."},
+  {L:"L1", type:"mc", text:"قيمة "+M("٧٠٪")+" من "+M("٣٠٠")+" تساوي:",
+   opts:[M("٢١"),M("٩٠"),M("٢١٠"),M("٢٣٠")], ans:2,
+   why:M("١٠٪")+" من "+M("٣٠٠")+" = "+M("٣٠")+"، إذن "+M("٧٠٪")+" = "+M("٧ × ٣٠")+" = "+M("٢١٠")+"."},
+  {L:"L1", type:"tf", text:"لإيجاد "+M("١٠٪")+" من عدد ذهنيًّا نقسم العدد على "+M("١٠")+".",
+   ans:0, why:"العبارة صحيحة؛ لأن "+M("١٠٪")+" تعني عُشر العدد."},
+  {L:"L2", type:"mc", text:"أفضل تقدير لـ "+M("٤٨٪")+" من "+M("٦٢")+" هو:",
+   opts:[M("١٢"),M("٣٠"),M("٢٤"),M("٤٠")], ans:1,
+   why:M("٤٨٪")+" قريبة من "+M("٥٠٪")+" (نصف)، و"+M("٦٢")+" قريبة من "+M("٦٠")+"، ونصف "+M("٦٠")+" = "+M("٣٠")+"."},
+  {L:"L2", type:"tf", text:"تقدير "+M("١٩٪")+" من "+M("٢٠٤")+" يساوي تقريبًا "+M("٢٠")+".",
+   ans:1, why:"العبارة خاطئة؛ "+M("١٩٪")+" ≈ "+M("٢٠٪")+" و"+M("٢٠٤")+" ≈ "+M("٢٠٠")+"، و"+M("٢٠٪")+" من "+M("٢٠٠")+" = "+M("٤٠")+"."},
+  {L:"L4", type:"tf", text:"المعادلة المئوية هي: الجزء = النسبة المئوية × الكل.",
+   ans:0, why:"العبارة صحيحة؛ وهي الصيغة التي نستعملها لإيجاد الجزء أو النسبة أو الكل."},
+  {L:"L4", type:"mc", text:"العدد الذي "+M("٤٠٪")+" منه يساوي "+M("١٢")+" هو:",
+   opts:[M("٤٫٨"),M("٣"),M("٤٨"),M("٣٠")], ans:3,
+   why:"نكتب المعادلة "+M("١٢ = ٠٫٤ × ن")+"، ثم نقسم على "+M("٠٫٤")+" فيكون "+M("ن = ٣٠")+"."},
+  {L:"L4", type:"mc", text:"العدد "+M("١٥")+" يمثّل ما نسبته ............ من "+M("٦٠")+":",
+   opts:[M("٢٥٪"),M("١٥٪"),M("٤٠٪"),M("٤٪")], ans:0,
+   why:M("١٥ = ن × ٦٠")+"، إذن "+M("ن = ٠٫٢٥")+" = "+M("٢٥٪")+"."}
+];
+
+const letters = ["أ","ب","ج","د"];
+let answered = 0, correct = 0, results = [];
+
+function build(){
+  answered = 0; correct = 0; results = new Array(Q.length).fill(null);
+  const box = document.getElementById("qs");
+  box.innerHTML = "";
+  Q.forEach((q,i)=>{
+    const div = document.createElement("div");
+    div.className = "q";
+    const opts = q.type==="tf" ? ["صح ✔","خطأ ✘"] : q.opts;
+    div.innerHTML = `
+      <div class="qhead"><div class="num">${AR(i+1)}</div>
+        <div><span class="kind">${q.type==="tf"?"صح أم خطأ":"اختيار من متعدد"}</span><span class="ls">درس ${LESSONS[q.L].name.split(" ")[0]}</span>
+        <div class="qtext">${q.text}</div></div></div>
+      <div class="opts ${q.type==="tf"?"tf":""}">
+        ${opts.map((o,j)=>`<button class="opt" data-j="${j}">${q.type==="tf"?"":`<span class="l">${letters[j]}</span>`}<span>${o}</span></button>`).join("")}
+      </div>
+      <div class="fb"></div>`;
+    div.querySelectorAll("button.opt").forEach(b=>{
+      b.addEventListener("click",()=>choose(div,i,+b.dataset.j));
+    });
+    box.appendChild(div);
+  });
+  document.getElementById("result").classList.remove("show");
+  update();
+}
+
+function choose(div,i,j){
+  const q = Q[i];
+  const btns = div.querySelectorAll("button.opt");
+  btns.forEach(b=>b.disabled=true);
+  btns[q.ans].classList.add("correct");
+  const fb = div.querySelector(".fb");
+  const ok = j===q.ans;
+  results[i] = ok;
+  if(ok){ correct++; fb.className="fb show ok"; fb.innerHTML="أحسنتِ! 🌟 "+q.why; }
+  else { btns[j].classList.add("wrong"); fb.className="fb show no"; fb.innerHTML="ليست الإجابة الصحيحة. "+q.why; }
+  answered++;
+  update();
+  if(answered===Q.length) finish();
+}
+
+function update(){
+  document.getElementById("ptxt").textContent = AR(answered)+" من "+AR(Q.length);
+  document.getElementById("pbar").style.width = (answered/Q.length*100)+"%";
+}
+
+function analysis(){
+  const box = document.getElementById("lessonsBox");
+  const strong = [], weak = [];
+  box.innerHTML = Object.keys(LESSONS).map(k=>{
+    const idx = Q.map((q,i)=>q.L===k?i:-1).filter(i=>i>=0);
+    const c = idx.filter(i=>results[i]).length, n = idx.length;
+    const p = Math.round(c/n*100);
+    const missed = idx.filter(i=>!results[i]).map(i=>AR(i+1));
+    let cls, lab, col;
+    if(c===n){cls="b-ok";lab="متقنة ✔";col="var(--ok)";strong.push(LESSONS[k].name);}
+    else if(p>=50){cls="b-mid";lab="جيدة – تحتاج تعزيزًا";col="var(--gold)";weak.push(LESSONS[k].name);}
+    else {cls="b-no";lab="تحتاج مراجعة";col="var(--bad)";weak.push(LESSONS[k].name);}
+    return `<div class="lrow">
+      <div class="h"><span>${LESSONS[k].name}</span><span class="badge ${cls}">${lab}</span></div>
+      <div class="lbar"><i style="width:${p}%;background:${col}"></i></div>
+      <div class="tip"><b>${AR(c)} من ${AR(n)}</b> (${AR(p)}٪)
+      ${missed.length?` – الأسئلة التي تحتاج مراجعة: ${missed.join("، ")}<br>💡 ${LESSONS[k].tip}`:" – ممتاز، استمري 👏"}</div>
+    </div>`;
+  }).join("");
+  document.getElementById("sum").innerHTML =
+    `<div class="s"><b>💪 نقاط القوة</b>${strong.length?strong.join("<br>"):"ستظهر هنا بعد المراجعة بإذن الله"}</div>
+     <div class="w"><b>📌 تحتاج إلى مراجعة</b>${weak.length?weak.join("<br>"):"لا شيء، أتقنتِ جميع الدروس 🌟"}</div>`;
+}
+
+function finish(){
+  const r = document.getElementById("result");
+  document.getElementById("score").textContent = AR(correct)+" من "+AR(Q.length);
+  document.getElementById("pct").textContent = "نسبتكِ المئوية: "+AR(Math.round(correct/Q.length*100))+"٪";
+  const s = correct===8?3:correct>=6?2:correct>=4?1:0;
+  document.getElementById("stars").textContent = "⭐".repeat(s)+"☆".repeat(3-s);
+  const nm = (document.querySelector('.meta input').value||"").trim();
+  const who = nm ? "عزيزتي " + nm : "عزيزتي الطالبة";
+  const passed = correct >= Q.length/2;
+  const msg = document.getElementById("msg");
+  r.classList.toggle("fail", !passed);
+  msg.innerHTML = passed
+    ? `<div class="rt">🎉 مبارك النجاح!</div>
+       <p>${who}، شكرًا لكِ على اجتهادكِ واجتيازكِ اختبار النسبة المئوية بنجاح.
+       ${correct===Q.length?"درجة كاملة ١٠٠٪! أنتِ مبدعة ومتميزة 👏":"أداء رائع، وما أخطأتِ فيه راجعيه لتصلي إلى ١٠٠٪ بإذن الله."}</p>
+       <p>فخورة بكِ، وإلى الأمام دائمًا 🌷</p>`
+    : `<div class="rt">💪 القادم أجمل بإذن الله</div>
+       <p>${who}، لا تحزني؛ هذا الاختبار خطوة على الطريق وليس نهايته.</p>
+       <p>راجعي تحليل النتائج بالأسفل والشرح تحت كل سؤال، وستكون نتيجتكِ القادمة أفضل وأجمل. أنا واثقة بكِ!</p>`;
+  analysis();
+  r.classList.add("show");
+  r.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+document.getElementById("again").addEventListener("click",()=>{build();window.scrollTo({top:0,behavior:"smooth"});});
+build();
+</script>
+</body>
+</html>
